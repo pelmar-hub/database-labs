@@ -10,7 +10,7 @@ from app.my_project.auth.route.procedure_route import procedure_bp
 def create_app():
     app = Flask(__name__)
 
-    # Зчитування YAML конфігурації
+
     with open('app/config/app.yml', 'r', encoding='utf-8') as f:
         config_data = yaml.safe_load(f)['db']
 
@@ -20,10 +20,8 @@ def create_app():
     )
     app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
-    # Спочатку ініціалізуємо базу даних
     db.init_app(app)
 
-    # Потім один раз реєструємо всі маршрути
     app.register_blueprint(client_bp, url_prefix='/api/clients')
     app.register_blueprint(provider_bp, url_prefix='/api/providers')
     app.register_blueprint(procedure_bp, url_prefix='/api/procedures')
