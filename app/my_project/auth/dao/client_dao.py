@@ -1,5 +1,4 @@
 from app.my_project.auth.domain.client import Client, db
-
 class ClientDAO:
     @staticmethod
     def find_all():
@@ -15,6 +14,7 @@ class ClientDAO:
         db.session.commit()
         return client
 
+    
     @staticmethod
     def update(client_id: int, client_data: dict):
         client = Client.query.get(client_id)
